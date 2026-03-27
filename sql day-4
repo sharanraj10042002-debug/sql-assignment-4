@@ -1,0 +1,51 @@
+1.Display Minimum Salary, Maximum Salary and Average Salary with 3 sepearate columns.?
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(255) NOT NULL,
+    Salary DECIMAL(10,2) CHECK (Salary > 0),
+    Department VARCHAR(255)
+);
+
+Insert values;
+INSERT INTO Employees (EmployeeID, EmployeeName, Salary, Department)
+VALUES;
+(1, 'John paul', 15000.00, 'HR'),
+(2, 'rohit Sharma', 25000.00, 'Finance'),
+(3, 'thor', 30000.00, 'Marketing'),
+(4, 'ironman', 18000.00, 'IT'),
+(5, 'modi ji', 22000.00, 'Sales');
+
+Fetch required data
+SELECt
+    MIN(Salary) AS MinSalary,
+    MAX(Salary) AS MaxSalary,
+    AVG(Salary) AS AvgSalary
+FROM Employees;
+
+Output:
+
++-----------+-----------+-----------+
+| MinSalary | MaxSalary | AvgSalary |
++-----------+-----------+-----------+
+| 15000.00  | 30000.00  | 22000.0000|
++-----------+-----------+-----------+
+
+
+2.Take a String like "GOOD MORNING" display only "GOOD", length of "MORNING". Join a word "afternoon" with "GOOD" which should be taken from "GOOD MORNING" and display result in all CAPS.?
+
+SET @str = 'GOOD MORNING';
+
+-- Display only "GOOD"
+SELECT SUBSTRING_INDEX(@str, ' ', 1) AS FirstWord;
+
+-- Length of "MORNING"
+SELECT LENGTH(SUBSTRING_INDEX(@str, ' ', -1)) AS MorningLength;
+
+-- Join "afternoon" with "GOOD" and display in all CAPS
+SELECT UPPER(CONCAT(SUBSTRING_INDEX(@str, ' ', 1), ' afternoon')) AS Result;
+
+output:
+'GOOD AFTERNOON'
+
+
